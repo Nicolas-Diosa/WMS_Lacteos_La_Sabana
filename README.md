@@ -1,4 +1,4 @@
-# Proyecto final de sistemas de información
+# Proyecto final de sistemas de información: WMS para Lácteos La Sabana S.A.S.
 ## Autores:
 * Brayan Estiben Valero
 * Nicolás Alejandro Diosa
