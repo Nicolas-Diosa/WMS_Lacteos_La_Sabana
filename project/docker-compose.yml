@@ -1,0 +1,224 @@
+services:
+  # ===========================================================================
+  # COMPONENTES DE ALMACENAMIENTO (5 Contenedores PostgreSQL 16 - Database per Service)
+  # ===========================================================================
+  db-auth:
+    build: ./database/auth_db
+    container_name: wms-db-auth
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-wms_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wms_pass}
+      POSTGRES_DB: db_auth
+    ports:
+      - "5437:5432"
+    volumes:
+      - pg_auth_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-wms_user} -d db_auth"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - wms-net
+
+  db-catalog:
+    build: ./database/catalog_db
+    container_name: wms-db-catalog
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-wms_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wms_pass}
+      POSTGRES_DB: db_catalog
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_catalog_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-wms_user} -d db_catalog"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - wms-net
+
+  db-inventory:
+    build: ./database/inventory_db
+    container_name: wms-db-inventory
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-wms_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wms_pass}
+      POSTGRES_DB: db_inventory
+    ports:
+      - "5434:5432"
+    volumes:
+      - pg_inventory_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-wms_user} -d db_inventory"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - wms-net
+
+  db-operations:
+    build: ./database/operations_db
+    container_name: wms-db-operations
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-wms_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wms_pass}
+      POSTGRES_DB: db_operations
+    ports:
+      - "5435:5432"
+    volumes:
+      - pg_operations_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-wms_user} -d db_operations"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - wms-net
+
+  db-reservations:
+    build: ./database/reservations_db
+    container_name: wms-db-reservations
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-wms_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wms_pass}
+      POSTGRES_DB: db_reservations
+    ports:
+      - "5436:5432"
+    volumes:
+      - pg_reservations_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-wms_user} -d db_reservations"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - wms-net
+
+  # ===========================================================================
+  # COMPONENTES DE CÓMPUTO BACKEND (3 Microservicios Flask + 3 FastAPI)
+  # ===========================================================================
+  auth-service:
+    build: ./services/auth-service
+    container_name: wms-auth-service
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-wms_user}:${POSTGRES_PASSWORD:-wms_pass}@db-auth:5432/db_auth
+      JWT_SECRET: ${JWT_SECRET:-lacteos-la-sabana-wms-jwt-secret-2026}
+      JWT_EXPIRES_HOURS: ${JWT_EXPIRES_HOURS:-12}
+    ports:
+      - "5005:5005"
+    depends_on:
+      db-auth:
+        condition: service_healthy
+    networks:
+      - wms-net
+
+  catalog-warehouse-service:
+    build: ./services/catalog-warehouse-service
+    container_name: wms-catalog-service
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-wms_user}:${POSTGRES_PASSWORD:-wms_pass}@db-catalog:5432/db_catalog
+    ports:
+      - "5001:5001"
+    depends_on:
+      db-catalog:
+        condition: service_healthy
+    networks:
+      - wms-net
+
+  inventory-lot-service:
+    build: ./services/inventory-lot-service
+    container_name: wms-inventory-service
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-wms_user}:${POSTGRES_PASSWORD:-wms_pass}@db-inventory:5432/db_inventory
+      CATALOG_SERVICE_URL: http://catalog-warehouse-service:5001
+    ports:
+      - "5002:5002"
+    depends_on:
+      db-inventory:
+        condition: service_healthy
+      catalog-warehouse-service:
+        condition: service_started
+    networks:
+      - wms-net
+
+  operations-service:
+    build: ./services/operations-service
+    container_name: wms-operations-service
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-wms_user}:${POSTGRES_PASSWORD:-wms_pass}@db-operations:5432/db_operations
+      INVENTORY_SERVICE_URL: http://inventory-lot-service:5002
+    ports:
+      - "5003:5003"
+    depends_on:
+      db-operations:
+        condition: service_healthy
+      inventory-lot-service:
+        condition: service_started
+    networks:
+      - wms-net
+
+  reservations-service:
+    build: ./services/reservations-service
+    container_name: wms-reservations-service
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-wms_user}:${POSTGRES_PASSWORD:-wms_pass}@db-reservations:5432/db_reservations
+      INVENTORY_SERVICE_URL: http://inventory-lot-service:5002
+      OPERATIONS_SERVICE_URL: http://operations-service:5003
+    ports:
+      - "5004:5004"
+    depends_on:
+      db-reservations:
+        condition: service_healthy
+      inventory-lot-service:
+        condition: service_started
+      operations-service:
+        condition: service_started
+    networks:
+      - wms-net
+
+  api-gateway:
+    build: ./services/api-gateway
+    container_name: wms-api-gateway
+    environment:
+      AUTH_SERVICE_URL: http://auth-service:5005
+      CATALOG_SERVICE_URL: http://catalog-warehouse-service:5001
+      INVENTORY_SERVICE_URL: http://inventory-lot-service:5002
+      OPERATIONS_SERVICE_URL: http://operations-service:5003
+      RESERVATIONS_SERVICE_URL: http://reservations-service:5004
+    ports:
+      - "8000:8000"
+    depends_on:
+      - auth-service
+      - catalog-warehouse-service
+      - inventory-lot-service
+      - operations-service
+      - reservations-service
+    networks:
+      - wms-net
+
+  # ===========================================================================
+  # COMPONENTE CLIENTE / PORTAL WEB (React 18 + Vite + Nginx)
+  # ===========================================================================
+  wms-portal:
+    build: ./frontend/wms-portal
+    container_name: wms-portal-react
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - wms-net
+
+volumes:
+  pg_auth_data:
+  pg_catalog_data:
+  pg_inventory_data:
+  pg_operations_data:
+  pg_reservations_data:
+
+networks:
+  wms-net:
+    driver: bridge
