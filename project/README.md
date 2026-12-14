@@ -1,6 +1,6 @@
 # WMS Orientado a Servicios (SOA) — Lácteos La Sabana S.A.S.
 
-Sistema de Gestión de Almacenes (**Warehouse Management System - WMS**) con arquitectura orientada a servicios (**SOA / Microservicios**), implementado en **Flask**, **FastAPI**, **PostgreSQL 16**, **React 18** y **Docker Compose**, fiel al modelo Entidad-Relación (11 entidades) y a los objetivos estratégicos **PEN / PETIC** del *Informe Consolidado*.
+Sistema de Gestión de Almacenes (**Warehouse Management System - WMS**) con arquitectura orientada a servicios (**SOA / Microservicios**), implementado en **Flask**, **FastAPI**, **PostgreSQL 16**, **React 18** y **Docker Compose**, basado en el modelo Entidad-Relación (11 entidades) y los objetivos estratégicos **PEN / PETIC** detallados en el informe consolidado para la materia.
 
 ---
 
