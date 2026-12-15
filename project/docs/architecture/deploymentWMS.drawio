@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="P9SDILyToibrQIc9nsKM">
-    <mxGraphModel dx="4765" dy="3142" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="4506" dy="2977" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -37,7 +37,7 @@
         <mxCell id="miAn6F0FyhAZ7sqOgr2w-45" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#bac8d3;strokeColor=#23445d;" value="" vertex="1">
           <mxGeometry height="2170" width="590" x="-610" y="-600" as="geometry" />
         </mxCell>
-        <mxCell id="miAn6F0FyhAZ7sqOgr2w-34" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="wms-portal&lt;br&gt;react 18 - Vite - :3000" vertex="1">
+        <mxCell id="miAn6F0FyhAZ7sqOgr2w-34" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="wms-portal-react&lt;br&gt;react 18 - Vite - :3000" vertex="1">
           <mxGeometry height="70" width="180" x="-413" y="-527" as="geometry" />
         </mxCell>
         <mxCell id="miAn6F0FyhAZ7sqOgr2w-35" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="wms_api-gateway&lt;br&gt;FastAPi - :8000" vertex="1">
@@ -94,7 +94,7 @@
         <mxCell id="miAn6F0FyhAZ7sqOgr2w-61" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=default;fontSize=14;" value="&lt;b&gt;Puertos al equipo&lt;/b&gt;&lt;br&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;3000 - 8000 - 8002 a 8005&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;50051 - 5432 a 5434 - 27018&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;5672 - 15672&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="140" width="180" x="-210" y="27" as="geometry" />
         </mxCell>
-        <mxCell id="miAn6F0FyhAZ7sqOgr2w-62" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=default;fontSize=14;" value="&lt;b&gt;Imágenes base&lt;/b&gt;&lt;br&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(255, 255, 255);&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;python 3.12&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;node 22&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;postgres 15&lt;/div&gt;" vertex="1">
+        <mxCell id="miAn6F0FyhAZ7sqOgr2w-62" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=default;fontSize=14;" value="&lt;b&gt;Imágenes base&lt;/b&gt;&lt;br&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(255, 255, 255);&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;Python 3.12.16&lt;br&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;react 18&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;postgres 16&lt;/div&gt;" vertex="1">
           <mxGeometry height="140" width="180" x="-210" y="210" as="geometry" />
         </mxCell>
         <mxCell id="FUHlC48CcswV0iEKBxZx-29" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&amp;lt;&amp;lt;Service&lt;span style=&quot;background-color: transparent;&quot;&gt;&amp;gt;&amp;gt;&lt;br&gt;Gestor de reservas&lt;/span&gt;" vertex="1">
