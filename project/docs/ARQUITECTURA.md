@@ -1,23 +1,20 @@
 # Arquitectura de Componentes (Nomenclatura Lollipop UML 2.5) — WMS Lácteos La Sabana S.A.S.
 
-Este documento describe la arquitectura orientada a servicios (SOA) implementada para el **Warehouse Management System (WMS)** de **Lácteos La Sabana S.A.S.**, incorporando **autenticación JWT y control de roles** junto con las **11 entidades exactas del modelo Entidad-Relación** del *Informe Consolidado*.
+Este documento describe la arquitectura orientada a servicios (SOA) implementada para el **Warehouse Management System (WMS)** de **Lácteos La Sabana S.A.S.**.
 
 ---
 
 ## 1. Diagrama de Componentes UML 2.5 (Nomenclatura Lollipop)
 
-![Diagrama de Componentes Lollipop](./architecture/diagrama_componentes_lollipop.svg)
+![Diagrama de Componentes y conectores Lollipop](./architecture/C&C.png)
 
-- **Archivo vectorial (SVG):** `docs/architecture/diagrama_componentes_lollipop.svg`
-- **Código fuente PlantUML (UML 2.5 Lollipop):** `docs/architecture/diagrama_componentes_lollipop.puml`
 
 ---
 
 ## 2. Diagrama de Despliegue en Contenedores Docker (12 Contenedores)
 
-![Diagrama de Despliegue Docker](./architecture/diagrama_despliegue_docker.svg)
+![Diagrama de Despliegue Docker](./architecture/deploymentWMS.drawio.png)
 
-- **Archivo vectorial (SVG):** `docs/architecture/diagrama_despliegue_docker.svg`
 
 ---
 
